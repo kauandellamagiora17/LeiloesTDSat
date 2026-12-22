@@ -7,6 +7,8 @@
  *
  * @author Adm
  */
+import javax.swing.JOptionPane;
+
 public class cadastroVIEW extends javax.swing.JFrame {
 
     /**
@@ -140,16 +142,28 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
-        String status = "A Venda";
-        produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
-        produto.setStatus(status);
-        
-        ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
+     try {
+         ProdutosDTO produto = new ProdutosDTO();
+         String nome = cadastroNome.getText().trim();
+         String valorTexto = cadastroValor.getText().trim();
+
+         if (nome.isEmpty() || valorTexto.isEmpty()) {
+             JOptionPane.showMessageDialog(null, "Preencha nome e valor.");
+             return;
+         }
+
+         produto.setNome(nome);
+         produto.setValor(Integer.parseInt(valorTexto));
+         produto.setStatus("A Venda");
+
+         ProdutosDAO produtodao = new ProdutosDAO();
+         produtodao.cadastrarProduto(produto);
+
+         cadastroNome.setText("");
+         cadastroValor.setText("");
+     } catch (NumberFormatException e) {
+         JOptionPane.showMessageDialog(null, "Digite um valor numérico inteiro válido.");
+     }   
         
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
